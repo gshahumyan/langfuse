@@ -212,8 +212,8 @@ it("offers Halo chart authoring only to eligible authors and rechecks access on 
       compileMultiQueryFormula(formula.expression).evaluate(values),
     ),
   ).toEqual([
-    { value: 3, unit: "USD/integer" },
-    { value: 4, unit: "USD/integer" },
+    { value: 3, unit: "USD" },
+    { value: 4, unit: "USD" },
   ]);
   const result = (await tool.handler({ definition }, approved)) as {
     widget: { id: string };

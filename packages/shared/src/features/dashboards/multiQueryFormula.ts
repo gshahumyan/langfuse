@@ -61,6 +61,9 @@ export function compileMultiQueryFormula(expression: string) {
       left = (values) => {
         const a = first(values),
           b = second(values);
+        // A count is a number of things, not a unit, so cost per run stays in USD.
+        const aUnit = a.unit === "integer" ? undefined : a.unit,
+          bUnit = b.unit === "integer" ? undefined : b.unit;
         let unit = a.unit ?? b.unit;
         if (op === "+" || op === "-") {
           if (a.unit && b.unit && a.unit !== b.unit)
@@ -68,10 +71,10 @@ export function compileMultiQueryFormula(expression: string) {
               "Addition and subtraction require compatible units",
             );
         } else if (op === "/") {
-          unit = a.unit;
-          if (a.unit === b.unit) unit = undefined;
-          else if (b.unit) unit = `${a.unit ?? "1"}/${b.unit}`;
-        } else if (a.unit && b.unit) unit = `${a.unit}*${b.unit}`;
+          unit = aUnit;
+          if (aUnit === bUnit) unit = undefined;
+          else if (bUnit) unit = `${aUnit ?? "1"}/${bUnit}`;
+        } else unit = aUnit && bUnit ? `${aUnit}*${bUnit}` : (aUnit ?? bUnit);
         if (
           a.value === null ||
           b.value === null ||
